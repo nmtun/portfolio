@@ -4,359 +4,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>nmtun | portfolio</title>
+    <title>Nguyen Manh Tung · Software Engineer</title>
 
-    <!-- Favicon and App Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
-    <link rel="shortcut icon" href="logo.png">
 
-    <!-- Meta tags for better SEO -->
+    <!-- SEO -->
     <meta name="description"
-        content="Nguyen Manh Tung - Full-stack Developer Portfolio. Showcasing web development projects, skills in JavaScript, React, Node.js, and more.">
-    <meta name="keywords"
-        content="nmtun, Nguyen Manh Tung, Full-stack Developer, Web Developer, JavaScript, React, Node.js, Portfolio">
+        content="Nguyen Manh Tung – Software Engineer based in Kanazawa, Japan. Banking systems, AML software and full-stack web development with C#/.NET, Vue, React and Node.js.">
     <meta name="author" content="Nguyen Manh Tung">
+    <meta name="theme-color" content="#0b0d17">
 
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="nmtun | Full-stack Developer Portfolio">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nguyen Manh Tung · Software Engineer">
     <meta property="og:description"
-        content="Full-stack Developer with experience in modern web technologies. Check out my projects and skills.">
+        content="Software Engineer based in Kanazawa, Japan. Check out my experience and projects.">
     <meta property="og:image" content="https://nmtun.github.io/portfolio/logo.png">
     <meta property="og:url" content="https://nmtun.github.io/portfolio/">
     <meta property="og:type" content="website">
 
-    <!-- Twitter Card Meta Tags -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@nmtun">
-    <meta name="twitter:title" content="nmtun | Full-stack Developer Portfolio">
-    <meta name="twitter:description" content="Full-stack Developer with experience in modern web technologies.">
+    <meta name="twitter:title" content="Nguyen Manh Tung · Software Engineer">
+    <meta name="twitter:description" content="Software Engineer based in Kanazawa, Japan.">
     <meta name="twitter:image" content="https://nmtun.github.io/portfolio/logo.png">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;700&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Particles.js Background -->
-    <div id="particles-js"></div>
+    <div id="particles-js" aria-hidden="true"></div>
 
-    <!-- Header -->
-    <header id="header">
-        <a href="#home" class="logo">
-            <img src="logo.png" alt="nmtun logo" class="logo-img">
-            <span class="logo-text">nm<span>tun</span></span>
-        </a>
+    <!-- ============ Header ============ -->
+    <header class="site-header" id="header">
+        <div class="container header-inner">
+            <a href="#home" class="logo" aria-label="nmtun – back to top">
+                <img src="logo.png" alt="" class="logo-img" width="36" height="36">
+                <span class="logo-text">nm<span>tun</span></span>
+            </a>
 
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#portfolio">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+            <nav class="nav" aria-label="Primary">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
 
-        <div class="hamburger">
-            <div></div>
-            <div></div>
-            <div></div>
+            <a href="mailto:nmtung.work@gmail.com" class="btn btn-primary btn-sm header-cta">Hire me</a>
+
+            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="nav-links"
+                aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h4>Hello, I'm</h4>
-                <h1>Nguyen Manh Tung</h1>
-                <h1><span class="typewriter" id="typewriter">Software Engineer</span></h1>
-                <div class="hero-btns">
-                    <a href="#portfolio" class="btn btn-primary">View My Projects</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                </div>
-            </div>
+    <main id="main">
+        <!-- ============ Hero ============ -->
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software Engineer · Kanazawa, Japan</p>
+                    <h1 id="hero-title">Hi, I'm <span class="gradient-text">Nguyen Manh Tung</span>.</h1>
+                    <p class="hero-role">I build <span class="typewriter" id="typewriter">reliable banking systems</span></p>
+                    <p class="hero-lead">
+                        Full-stack engineer working with C#/.NET, Vue and React. I care about clean architecture,
+                        maintainable code and products that people can trust.
+                    </p>
 
-            <div class="hero-image">
-                <img src="https://i.pinimg.com/originals/e4/26/70/e426702edf874b181aced1e2fa5c6cde.gif"
-                    alt="">
+                    <div class="hero-btns">
+                        <a href="#projects" class="btn btn-primary">View projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+                    </div>
 
-                <div class="social-links">
-                    <a href="https://github.com/nmtun" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/" aria-label="LinkedIn"><i
-                            class="fab fa-linkedin-in"></i></a>
-                    <a href="https://facebook.com/rudeuss" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/toon_moc/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- About Section -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-        <div class="about-layout">
-            <div class="about-intro">
-                <h2 id="about-heading">About Me</h2>
-                <p class="about-lead">I’m a software engineer based in Kanazawa, Japan.</p>
-                <p>I work on banking systems at Digital Value. My previous work includes anti-money laundering software and e-commerce backend development.</p>
-                <p>I graduated from Hanoi University of Science and Technology’s Vietnam–Japan IT program. For my graduation project, I built <a href="#portfolio">TenantHub</a>, a multi-tenant HR platform with CV matching.</p>
-            </div>
-            <img class="about-photo" src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="" loading="lazy">
-            <div class="about-skills">
-                <h3>Tech Stack</h3>
-                <div class="about-skills-grid">
-                    <div class="about-skill-group">
-                        <h4>Frontend</h4>
-                        <ul>
-                            <li>React</li>
-                            <li>Next.js</li>
-                            <li>Vue</li>
-                            <li>Nuxt</li>
-                            <li>JavaScript</li>
-                            <li>HTML/CSS</li>
-                        </ul>
-                    </div>
-                    <div class="about-skill-group">
-                        <h4>Backend</h4>
-                        <ul>
-                            <li>C# / .NET</li>
-                            <li>Node.js</li>
-                            <li>NestJS</li>
-                            <li>Express</li>
-                            <li>REST APIs</li>
-                        </ul>
-                    </div>
-                    <div class="about-skill-group">
-                        <h4>Data &amp; AI</h4>
-                        <ul>
-                            <li>MySQL</li>
-                            <li>PostgreSQL</li>
-                            <li>MongoDB</li>
-                            <li>Python</li>
-                            <li>FastAPI</li>
-                            <li>Machine Learning</li>
-                        </ul>
-                    </div>
-                    <div class="about-skill-group">
-                        <h4>Cloud &amp; Tooling</h4>
-                        <ul>
-                            <li>Azure</li>
-                            <li>AWS</li>
-                            <li>Docker</li>
-                            <li>Git</li>
-                            <li>GitLab</li>
-                            <li>Datadog</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section" id="experience">
-        <div class="section-title scroll-animate">
-            <h2>Experience</h2>
-        </div>
-
-        <div class="timeline-container scroll-animate">
-            <div class="timeline-line"></div>
-
-            <article class="timeline-item">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-content glass-card scroll-animate-right">
-                    <h3 class="job-title">Software Engineer</h3>
-                    <p class="company-name">Digital Value</p>
-                    <div class="job-meta">
-                        <span class="job-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Kanazawa, Japan</span>
-                        <span class="job-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Nov 2026 – Present</span>
-                    </div>
-                    <p class="job-desc">Work on banking systems across the backend and frontend.</p>
-                    <div class="job-tech">
-                        <span class="tech-tag">C# / .NET</span>
-                        <span class="tech-tag">Vue / Nuxt</span>
-                        <span class="tech-tag">Azure</span>
-                        <span class="tech-tag">Datadog</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-content glass-card scroll-animate-left">
-                    <h3 class="job-title">Full-Stack Developer</h3>
-                    <p class="company-name">Ekotek Vietnam</p>
-                    <div class="job-meta">
-                        <span class="job-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Hanoi, Vietnam</span>
-                        <span class="job-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Jul 2025 – Sep 2026</span>
-                    </div>
-                    <p class="job-desc">Worked on an anti-money laundering (AML) application.</p>
-                    <ul class="job-bullets">
-                        <li>Updated a batch job that processes AI scoring results and built a mock service to test the integration.</li>
-                        <li>Implemented changes to corporate information workflows across the backend and frontend.</li>
+                    <ul class="social-links" aria-label="Social profiles">
+                        <li><a href="https://github.com/nmtun" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="https://facebook.com/rudeuss" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.instagram.com/toon_moc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
                     </ul>
-                    <div class="job-tech">
-                        <span class="tech-tag">C# / .NET</span>
-                        <span class="tech-tag">Vue / Nuxt</span>
-                        <span class="tech-tag">Azure</span>
+                </div>
+
+                <aside class="hero-card card" aria-label="Quick facts">
+                    <div class="hero-card-head">
+                        <img src="logo.png" alt="nmtun logo" width="56" height="56">
+                        <div>
+                            <p class="hero-card-name">Nguyen Manh Tung</p>
+                            <p class="hero-card-sub">Software Engineer</p>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="timeline-item">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-content glass-card scroll-animate-right">
-                    <h3 class="job-title">Backend Developer Intern</h3>
-                    <p class="company-name">Smiletech Vietnam Co., Ltd.</p>
-                    <div class="job-meta">
-                        <span class="job-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Vietnam</span>
-                        <span class="job-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Jun 2024 – Sep 2024</span>
+                    <dl class="facts">
+                        <div class="fact">
+                            <dt><i class="fas fa-briefcase" aria-hidden="true"></i> Currently</dt>
+                            <dd>Digital Value</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><i class="fas fa-location-dot" aria-hidden="true"></i> Based in</dt>
+                            <dd>Kanazawa, Japan</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</dt>
+                            <dd>HUST · Vietnam–Japan IT</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><i class="fas fa-code" aria-hidden="true"></i> Focus</dt>
+                            <dd>Banking · Full-stack</dd>
+                        </div>
+                    </dl>
+                    <div class="stats">
+                        <div class="stat"><strong>3</strong><span>Companies</span></div>
+                        <div class="stat"><strong>4+</strong><span>Projects</span></div>
+                        <div class="stat"><strong>2</strong><span>Countries</span></div>
                     </div>
-                    <p class="job-desc">Contributed to backend development for an e-commerce project.</p>
-                    <div class="job-tech">
-                        <span class="tech-tag">NestJS</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">AWS</span>
-                        <span class="tech-tag">GitLab</span>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
+                </aside>
+            </div>
 
-
-    <!-- Project Section -->
-    <section class="section" id="portfolio">
-        <div class="section-title scroll-animate">
-            <h2>My Projects</h2>
-        </div>
-
-        <div class="portfolio-grid">
-            <article class="portfolio-item">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                    alt="" loading="lazy" class="portfolio-img">
-                <div class="portfolio-card-body">
-                    <h3>TenantHub</h3>
-                    <p>Multi-tenant HR platform for recruiting, role-based access, and CV matching. HUST graduation project.</p>
-                    <p class="project-stack">Next.js · Express · MySQL · FastAPI</p>
-                    <a href="https://erp-by-nmt.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                        View project <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-            <article class="portfolio-item">
-                <img src="https://file.hstatic.net/200000472237/article/e-commerce_2d97a88223ca4821aec2ebeb4b2a9a2d.png"
-                    alt="" loading="lazy" class="portfolio-img">
-                <div class="portfolio-card-body">
-                    <h3>E-commerce Platform</h3>
-                    <p>Modern online shopping platform</p>
-                    <a href="https://eplaza.vn/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                        View project <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-            <article class="portfolio-item">
-                <img src="https://images.ctfassets.net/lzny33ho1g45/5iJ10OKtmYa4BZpYvhb2xw/e890aa9115b53ef2d41c9135902285a2/Best_note_taking_apps.jpg?fm=jpg&q=31&fit=thumb&w=1520&h=760"
-                    alt="" loading="lazy" class="portfolio-img">
-                <div class="portfolio-card-body">
-                    <h3>Note App</h3>
-                    <p>Web app for taking notes</p>
-                    <a href="https://notes-app-2ilc.vercel.app/login" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                        View project <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-
-            <article class="portfolio-item">
-                <img src="https://asiky.com/files/images/anh/hotelbooking%20(1).jpg" alt="" loading="lazy"
-                    class="portfolio-img">
-                <div class="portfolio-card-body">
-                    <h3>Booking Web</h3>
-                    <p>Web app for booking hotels</p>
-                    <a href="https://hotel-booking-frontend-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                        View project <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </article>
-        </div>
-        <div class="portfolio-footer">
-            <a href="https://github.com/nmtun" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                More on GitHub <span aria-hidden="true">↗</span>
+            <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+                <span></span>
             </a>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-        <div class="section-title scroll-animate">
-            <h2>Get In Touch</h2>
-        </div>
+        <!-- ============ About ============ -->
+        <section class="section" id="about" aria-labelledby="about-heading">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">01 · About</p>
+                    <h2 id="about-heading">About me</h2>
+                </header>
 
-        <div class="contact-info contact-options">
-            <div class="contact-card">
-                <div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
-                <div class="contact-details">
-                    <h3>Location</h3>
-                    <p>Kanazawa, Japan</p>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p class="lead">I’m a software engineer based in Kanazawa, Japan.</p>
+                        <p>I work on banking systems at <strong>Digital Value</strong>. My previous work includes
+                            anti-money laundering software and e-commerce backend development.</p>
+                        <p>I graduated from Hanoi University of Science and Technology’s Vietnam–Japan IT program. For
+                            my graduation project, I built <a href="#projects" class="text-link">TenantHub</a>, a
+                            multi-tenant HR platform with CV matching.</p>
+                    </div>
+
+                    <div class="skills reveal">
+                        <h3 class="sub-heading">Tech stack</h3>
+                        <div class="skills-grid">
+                            <div class="skill-group card">
+                                <h4><i class="fas fa-display" aria-hidden="true"></i> Frontend</h4>
+                                <ul class="chips">
+                                    <li>React</li><li>Next.js</li><li>Vue</li><li>Nuxt</li><li>JavaScript</li><li>HTML/CSS</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group card">
+                                <h4><i class="fas fa-server" aria-hidden="true"></i> Backend</h4>
+                                <ul class="chips">
+                                    <li>C# / .NET</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>REST APIs</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group card">
+                                <h4><i class="fas fa-database" aria-hidden="true"></i> Data &amp; AI</h4>
+                                <ul class="chips">
+                                    <li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Python</li><li>FastAPI</li><li>Machine Learning</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group card">
+                                <h4><i class="fas fa-cloud" aria-hidden="true"></i> Cloud &amp; Tooling</h4>
+                                <ul class="chips">
+                                    <li>Azure</li><li>AWS</li><li>Docker</li><li>Git</li><li>GitLab</li><li>Datadog</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="contact-card">
-                <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
-                <div class="contact-details">
-                    <h3>Email</h3>
-                    <a href="mailto:nmtung.work@gmail.com">nmtung.work@gmail.com</a>
+        </section>
+
+        <!-- ============ Experience ============ -->
+        <section class="section section-alt" id="experience" aria-labelledby="experience-heading">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">02 · Experience</p>
+                    <h2 id="experience-heading">Where I’ve worked</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <div class="timeline-date">
+                            <span class="badge badge-live">Current</span>
+                            <time>Nov 2026 – Present</time>
+                        </div>
+                        <article class="timeline-card card">
+                            <header>
+                                <h3>Software Engineer <span class="at">@ Digital Value</span></h3>
+                                <p class="meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Kanazawa, Japan</p>
+                            </header>
+                            <p>Work on banking systems across the backend and frontend.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>C# / .NET</li><li>Vue / Nuxt</li><li>Azure</li><li>Datadog</li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <div class="timeline-date">
+                            <time>Jul 2025 – Sep 2026</time>
+                        </div>
+                        <article class="timeline-card card">
+                            <header>
+                                <h3>Full-Stack Developer <span class="at">@ Ekotek Vietnam</span></h3>
+                                <p class="meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Hanoi, Vietnam</p>
+                            </header>
+                            <p>Worked on an anti-money laundering (AML) application.</p>
+                            <ul class="bullets">
+                                <li>Updated a batch job that processes AI scoring results and built a mock service to
+                                    test the integration.</li>
+                                <li>Implemented changes to corporate information workflows across the backend and
+                                    frontend.</li>
+                            </ul>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>C# / .NET</li><li>Vue / Nuxt</li><li>Azure</li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <div class="timeline-date">
+                            <time>Jun 2024 – Sep 2024</time>
+                        </div>
+                        <article class="timeline-card card">
+                            <header>
+                                <h3>Backend Developer Intern <span class="at">@ Smiletech Vietnam</span></h3>
+                                <p class="meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Vietnam</p>
+                            </header>
+                            <p>Contributed to backend development for an e-commerce project.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>NestJS</li><li>MySQL</li><li>AWS</li><li>GitLab</li>
+                            </ul>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Projects ============ -->
+        <section class="section" id="projects" aria-labelledby="projects-heading">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-kicker">03 · Projects</p>
+                    <h2 id="projects-heading">Selected projects</h2>
+                </header>
+
+                <!-- Featured -->
+                <article class="project-featured card reveal">
+                    <div class="project-media">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+                            alt="TenantHub dashboard preview" loading="lazy" width="1200" height="800">
+                    </div>
+                    <div class="project-body">
+                        <span class="badge">Featured · Graduation project</span>
+                        <h3>TenantHub</h3>
+                        <p>Multi-tenant HR platform for recruiting, role-based access control and AI-powered CV
+                            matching. Built as my graduation project at HUST.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Next.js</li><li>Express</li><li>MySQL</li><li>FastAPI</li>
+                        </ul>
+                        <a href="https://erp-by-nmt.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary btn-sm">Live demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <!-- Others -->
+                <div class="project-grid">
+                    <article class="project-card card reveal">
+                        <div class="project-media">
+                            <img src="https://file.hstatic.net/200000472237/article/e-commerce_2d97a88223ca4821aec2ebeb4b2a9a2d.png"
+                                alt="E-commerce platform preview" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="project-body">
+                            <h3>E-commerce Platform</h3>
+                            <p>Modern online shopping platform.</p>
+                            <a href="https://eplaza.vn/" target="_blank" rel="noopener noreferrer"
+                                class="project-link">Visit site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card card reveal">
+                        <div class="project-media">
+                            <img src="https://images.ctfassets.net/lzny33ho1g45/5iJ10OKtmYa4BZpYvhb2xw/e890aa9115b53ef2d41c9135902285a2/Best_note_taking_apps.jpg?fm=jpg&amp;q=31&amp;fit=thumb&amp;w=1520&amp;h=760"
+                                alt="Note app preview" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="project-body">
+                            <h3>Note App</h3>
+                            <p>Web app for creating and organising notes.</p>
+                            <a href="https://notes-app-2ilc.vercel.app/login" target="_blank" rel="noopener noreferrer"
+                                class="project-link">Live demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card card reveal">
+                        <div class="project-media">
+                            <img src="https://asiky.com/files/images/anh/hotelbooking%20(1).jpg"
+                                alt="Hotel booking app preview" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="project-body">
+                            <h3>Booking Web</h3>
+                            <p>Web app for searching and booking hotels.</p>
+                            <a href="https://hotel-booking-frontend-one.vercel.app/" target="_blank"
+                                rel="noopener noreferrer" class="project-link">Live demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section-foot reveal">
+                    <a href="https://github.com/nmtun" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <i class="fab fa-github" aria-hidden="true"></i> More on GitHub
+                    </a>
                 </div>
             </div>
-            <div class="contact-card">
-                <div class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
-                <div class="contact-details">
-                    <h3>LinkedIn</h3>
-                    <a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/">Nguyen Manh Tung</a>
+        </section>
+
+        <!-- ============ Contact ============ -->
+        <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="contact-panel card reveal">
+                    <div class="contact-intro">
+                        <p class="section-kicker">04 · Contact</p>
+                        <h2 id="contact-heading">Let’s work together</h2>
+                        <p>I’m open to new opportunities and collaborations. The fastest way to reach me is by email –
+                            I usually reply within a day or two.</p>
+                        <div class="hero-btns">
+                            <a href="mailto:nmtung.work@gmail.com" class="btn btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Send an email</a>
+                            <button type="button" class="btn btn-ghost" id="copy-email" data-email="nmtung.work@gmail.com">
+                                <i class="far fa-copy" aria-hidden="true"></i> <span>Copy email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:nmtung.work@gmail.com">nmtung.work@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-label">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/" target="_blank"
+                                    rel="noopener noreferrer">Nguyen Manh Tung</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-label">GitHub</span>
+                                <a href="https://github.com/nmtun" target="_blank" rel="noopener noreferrer">@nmtun</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-label">Location</span>
+                                <span>Kanazawa, Japan</span>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <a href="#home" class="footer-logo">
-                <img src="logo.png" alt="nmtun logo" class="footer-logo-img">
-                <span class="footer-logo-text">nm<span>tun</span></span>
-            </a>
-
-            <ul class="footer-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#portfolio">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- ============ Footer ============ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Nguyen Manh Tung. Built with HTML, CSS &amp; JS.</p>
+            <ul class="social-links social-links-sm" aria-label="Social profiles">
+                <li><a href="https://github.com/nmtun" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                <li><a href="https://facebook.com/rudeuss" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="https://www.instagram.com/toon_moc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
             </ul>
-
-            <div class="footer-social">
-                <a href="https://github.com/nmtun" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/tung-nguyen-manh-866766412/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://facebook.com/rudeuss" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/toon_moc/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
-
-            <p class="copyright">© 2026 nmtun. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- Scroll to Top Button -->
-    <div class="scroll-top">
-        <i class="fas fa-arrow-up"></i>
-    </div>
+    <button class="scroll-top" type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
-    <script src="script.js"></script>
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
