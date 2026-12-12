@@ -113,26 +113,194 @@
 
     sections.forEach((s) => spy.observe(s));
 
-    /* ---------------- Reveal on scroll ---------------- */
+    /* ---------------- Multiplayer Cursor Builder (Reveal on scroll) ---------------- */
     const revealEls = document.querySelectorAll('.reveal');
 
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const collaborators = [
+        { name: 'UI', color: '#7c74ff' },
+        { name: 'Dev', color: '#3ddbd9' },
+        { name: 'Design', color: '#ff6b9d' },
+        { name: 'Layout', color: '#34d399' },
+        { name: 'CSS', color: '#60a5fa' },
+        { name: 'Motion', color: '#fbbf24' }
+    ];
+
+    const builderLayer = document.createElement('div');
+    builderLayer.className = 'cursor-builder-layer';
+    builderLayer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(builderLayer);
+
+    let collabIndex = 0;
+    let activeCursors = 0;
+    const MAX_ACTIVE_CURSORS = 28;
+
+    const nextCollab = () => {
+        const c = collaborators[collabIndex % collaborators.length];
+        collabIndex++;
+        return c;
+    };
+
+    const spawnRipple = (x, y, color) => {
+        const ripple = document.createElement('div');
+        ripple.className = 'cb-ripple';
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.setProperty('--cb-color', color);
+        builderLayer.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 550);
+    };
+
+    const createCursor = (collab, startX, startY) => {
+        const el = document.createElement('div');
+        el.className = 'cb-cursor';
+        el.style.setProperty('--cb-color', collab.color);
+        el.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+        el.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19.5 11.2L12.6 13.1L9.6 20L4 3Z"
+                      fill="${collab.color}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span class="cb-tag">${collab.name}</span>
+        `;
+        builderLayer.appendChild(el);
+        activeCursors++;
+        return el;
+    };
+
+    const removeCursor = (cursorEl) => {
+        cursorEl.classList.remove('visible');
+        setTimeout(() => {
+            cursorEl.remove();
+            activeCursors = Math.max(0, activeCursors - 1);
+        }, 280);
+    };
+
+    const buildWithCursors = (el, staggerDelay) => {
+        setTimeout(() => {
+            const rect = el.getBoundingClientRect();
+            const w = Math.max(el.offsetWidth, 80);
+            const h = Math.max(el.offsetHeight, 36);
+            const cx = rect.left + rect.width / 2 + window.scrollX;
+            const cy = rect.top + rect.height / 2 + window.scrollY - 18;
+            const left = cx - w / 2;
+            const top = cy - h / 2;
+
+            // Cap cursor count if user scrolls rapidly across the whole page
+            if (activeCursors >= MAX_ACTIVE_CURSORS) {
+                el.classList.add('in-view');
+                return;
+            }
+
+            const primary = nextCollab();
+
+            // 1. Figma-style selection frame that expands as the primary cursor drags it
+            const startW = Math.max(w * 0.38, 60);
+            const startH = Math.max(h * 0.38, 28);
+            const frame = document.createElement('div');
+            frame.className = 'cb-frame';
+            frame.style.setProperty('--cb-color', primary.color);
+            frame.style.left = `${left}px`;
+            frame.style.top = `${top}px`;
+            frame.style.width = `${startW}px`;
+            frame.style.height = `${startH}px`;
+            frame.innerHTML = `
+                <span class="cb-handle cb-handle-tl"></span>
+                <span class="cb-handle cb-handle-tr"></span>
+                <span class="cb-handle cb-handle-bl"></span>
+                <span class="cb-handle cb-handle-br"></span>
+                <span class="cb-dim">${primary.name} · ${Math.round(w)}×${Math.round(h)}</span>
+            `;
+            builderLayer.appendChild(frame);
+
+            // 2. Primary cursor: swoops to top-left corner, clicks, and drags box to full size
+            const dragStartX = left + startW;
+            const dragStartY = top + startH;
+            const dragEndX = left + w;
+            const dragEndY = top + h;
+            const dragCursor = createCursor(primary, left - 45, top - 35);
+
+            requestAnimationFrame(() => {
+                frame.classList.add('active');
+                dragCursor.classList.add('visible');
+                dragCursor.style.transform = `translate3d(${dragStartX}px, ${dragStartY}px, 0)`;
+            });
+
+            // Click & drag resize to full element dimensions
+            setTimeout(() => {
+                spawnRipple(dragStartX, dragStartY, primary.color);
+                frame.style.width = `${w}px`;
+                frame.style.height = `${h}px`;
+                dragCursor.style.transform = `translate3d(${dragEndX}px, ${dragEndY}px, 0)`;
+                el.classList.add('in-view');
+            }, 220);
+
+            // Finish click & glide away
+            setTimeout(() => {
+                spawnRipple(dragEndX, dragEndY, primary.color);
+                dragCursor.style.transform = `translate3d(${dragEndX + 48}px, ${dragEndY + 26}px, 0)`;
+                removeCursor(dragCursor);
+            }, 860);
+
+            // 3. Helper cursors: fly in from edges, click/adjust interior details, then exit
+            const isMobile = window.innerWidth < 600;
+            const isLarge = w * h > 55000;
+            const helperCount = isMobile ? 1 : (isLarge ? 2 : 1);
+
+            for (let i = 0; i < helperCount; i++) {
+                if (activeCursors >= MAX_ACTIVE_CURSORS) break;
+
+                const helper = nextCollab();
+                const fromRight = i % 2 === 0;
+                const entryX = fromRight ? left + w + 55 : left - 55;
+                const entryY = top + h * (0.25 + Math.random() * 0.5);
+                const targetX = left + w * (0.25 + Math.random() * 0.55);
+                const targetY = top + h * (0.2 + Math.random() * 0.55);
+                const nudgeX = targetX + (Math.random() - 0.5) * 32;
+                const nudgeY = targetY + (Math.random() - 0.5) * 20;
+
+                const helperCursor = createCursor(helper, entryX, entryY);
+                const offsetDelay = 120 + i * 160;
+
+                setTimeout(() => {
+                    helperCursor.classList.add('visible');
+                    helperCursor.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+                }, offsetDelay);
+
+                setTimeout(() => {
+                    spawnRipple(targetX, targetY, helper.color);
+                    helperCursor.style.transform = `translate3d(${nudgeX}px, ${nudgeY}px, 0)`;
+                }, offsetDelay + 420);
+
+                setTimeout(() => {
+                    helperCursor.style.transform = `translate3d(${entryX}px, ${entryY - 24}px, 0)`;
+                    removeCursor(helperCursor);
+                }, offsetDelay + 780);
+            }
+
+            // 4. Clean up selection frame after build finishes
+            setTimeout(() => {
+                frame.classList.add('fade-out');
+                setTimeout(() => frame.remove(), 320);
+            }, 1050);
+        }, staggerDelay);
+    };
+
+    if ('IntersectionObserver' in window) {
         const revealer = new IntersectionObserver((entries, obs) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                obs.unobserve(el);
 
-        revealEls.forEach((el, i) => {
-            // light stagger for siblings inside grids
-            const siblings = el.parentElement.querySelectorAll(':scope > .reveal');
-            const idx = [...siblings].indexOf(el);
-            if (idx > 0) el.style.transitionDelay = `${Math.min(idx, 4) * 80}ms`;
-            revealer.observe(el);
-        });
+                const siblings = el.parentElement.querySelectorAll(':scope > .reveal');
+                const idx = [...siblings].indexOf(el);
+                const delay = idx > 0 ? Math.min(idx, 4) * 110 : 0;
+
+                buildWithCursors(el, delay);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach((el) => revealer.observe(el));
     } else {
         revealEls.forEach((el) => el.classList.add('in-view'));
     }

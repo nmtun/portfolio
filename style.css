@@ -76,6 +76,7 @@ html {
 }
 
 body {
+    position: relative;
     font-family: var(--font-sans);
     font-size: var(--fs-base);
     line-height: 1.65;
@@ -1188,17 +1189,132 @@ strong {
 }
 
 /* =========================================================
-   Reveal animations
+   Reveal animations & Multiplayer Cursor Builder
    ========================================================= */
 .js .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    transform: translateY(18px) scale(0.96);
+    filter: blur(2px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), filter 0.65s var(--ease);
 }
 
 .js .reveal.in-view {
     opacity: 1;
     transform: none;
+    filter: none;
+}
+
+.cursor-builder-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 950;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Figma-style selection frame drawn while cursors assemble an element */
+.cb-frame {
+    position: absolute;
+    border: 1.5px solid var(--cb-color, var(--primary));
+    background: color-mix(in srgb, var(--cb-color, var(--primary)) 7%, transparent);
+    border-radius: 10px;
+    opacity: 0;
+    will-change: width, height, opacity;
+    transition:
+        width 0.55s var(--ease),
+        height 0.55s var(--ease),
+        opacity 0.3s ease;
+}
+
+.cb-frame.active {
+    opacity: 1;
+}
+
+.cb-frame.fade-out {
+    opacity: 0;
+}
+
+.cb-handle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border: 1.5px solid var(--cb-color, var(--primary));
+    border-radius: 2px;
+}
+
+.cb-handle-tl { top: -4px; left: -4px; }
+.cb-handle-tr { top: -4px; right: -4px; }
+.cb-handle-bl { bottom: -4px; left: -4px; }
+.cb-handle-br { bottom: -4px; right: -4px; }
+
+.cb-dim {
+    position: absolute;
+    top: -22px;
+    left: 0;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #0b0d17;
+    background: var(--cb-color, var(--primary));
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* Multiplayer cursor */
+.cb-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-start;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 0.55s var(--ease), opacity 0.25s ease;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+}
+
+.cb-cursor.visible {
+    opacity: 1;
+}
+
+.cb-cursor svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.cb-tag {
+    margin-left: 3px;
+    margin-top: 12px;
+    padding: 2px 7px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0b0d17;
+    background: var(--cb-color, var(--primary));
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Click ripple at cursor tip */
+.cb-ripple {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
+    border: 2px solid var(--cb-color, var(--primary));
+    border-radius: 50%;
+    animation: cbRipple 0.5s var(--ease) forwards;
+}
+
+@keyframes cbRipple {
+    0% { transform: scale(0.2); opacity: 0.95; }
+    100% { transform: scale(1.65); opacity: 0; }
 }
 
 @keyframes pulse {
@@ -1405,7 +1521,15 @@ strong {
     }
 
     .js .reveal {
-        opacity: 1;
-        transform: none;
+        transition-duration: 0.65s !important;
+    }
+
+    .cb-frame,
+    .cb-cursor {
+        transition-duration: 0.55s !important;
+    }
+
+    .cb-ripple {
+        animation-duration: 0.5s !important;
     }
 }
